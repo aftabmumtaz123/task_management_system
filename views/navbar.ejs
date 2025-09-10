@@ -1,0 +1,49 @@
+<!-- views/partials/navbar.ejs -->
+<nav class="bg-gray-900 p-4">
+  <div class="container mx-auto flex justify-between items-center">
+    <!-- Logo or Brand -->
+    <div class="text-white font-bold text-xl">
+      <a href="/" class="hover:text-gray-400 transition duration-300"
+        >Tasks Management System</a
+      >
+    </div>
+
+    <!-- Links -->
+    <ul class="flex space-x-4">
+      <% if (student) { %>
+      <li>
+        <a
+          href="/tasks"
+          class="text-gray-300 hover:text-white transition duration-300"
+          >Add new Task</a
+        >
+      </li>
+
+      <li>
+        <a
+          href="/auth/logout"
+          class="text-gray-300 hover:text-white transition duration-300"
+          >Logout</a
+        >
+      </li>
+
+      <% } else { %>
+      <li>
+        <a
+          href="/auth/login"
+          class="text-gray-300 hover:text-white transition duration-300"
+          >Login</a
+        >
+      </li>
+      <li>
+        <a
+          href="/auth/register"
+          class="text-gray-300 hover:text-white transition duration-300"
+          >Register new User</a
+        >
+      </li>
+
+      <% } %>
+    </ul>
+  </div>
+</nav>

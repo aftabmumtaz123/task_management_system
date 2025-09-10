@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student</title>
+    <!-- Tailwind CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class=" w-1/2 text-center bg-white p-8 rounded-lg shadow-lg">
+        <h1 class="text-4xl font-bold text-blue-600 mb-6">Edit Task</h1>
+        <form action="/task/edit/<%= task._id %>" method="POST">
+            <div class="mb-4">
+                <label for="name" class="block text-left">Title:</label>
+                <input type="text" id="name" name="title" value="<%= task.title %>" class="px-4 py-2 border rounded-lg w-full" required>
+            </div>
+            <div class="mb-4">
+                <label for="email" class="block text-left">Description:</label>
+                <input type="text" id="email" name="description" value="<%= task.description%>" class="px-4 py-2 border rounded-lg w-full" required>
+            </div>
+            <div class="mb-4">
+                <label for="phone" class="block text-left">Details:</label>
+                <input type="text" id="phone" name="phone" value="<%= task.detail %>" class="px-4 py-2 border rounded-lg w-full" required>
+            </div>
+            <div class="mb-4">
+                <label for="status" class="block text-left">Status:</label>
+                <div class="flex items-center">
+                    <input type="radio" id="pending" name="status" value="pending" <% if (task.status === 'pending') { %> checked <% } %> class="mr-2">
+                    <label for="pending" class="mr-4">Pending</label>
+                    <input type="radio" id="inProgress" name="status" value="inProgress" <% if (task.status === 'inProgress') { %> checked <% } %> class="mr-2">
+                    <label for="inProgress" class="mr-4">In Progress</label>
+                    <input type="radio" id="completed" name="status" value="completed" <% if (task.status === 'completed') { %> checked <% } %> class="mr-2">
+                    <label for="completed">Completed</label>
+                </div>
+            </div>
+            
+           
+            <button type="submit" class="px-6 py-3 bg-blue-500 text-white font-semibold rounded-lg hover:bg-blue-700 transition duration-300">
+                Update
+            </button>
+        </form>
+    </div>
+</body>
+</html>
