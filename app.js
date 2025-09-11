@@ -75,7 +75,8 @@ app.get("/task/edit/:id", authMiddleware, async (req, res) => {
 
 app.post("/task/edit/:id", authMiddleware, async (req, res) => {
     try {
-        const task = await Task.findByIdAndUpdate(req.params.id, req.body, { new: true });
+        const task = await Task.findByIdAndUpdate(req.params.id, req.body, { new: true })
+        console.log(task)
         if (!task) {
             return res.status(404).send("Task not found");
         }
@@ -115,7 +116,7 @@ app.post("/auth/login", async (req, res) => {
     const { email, password } = req.body;
     try {
         const user = await Student.findOne({ email });
-        console.log(user)
+       
         if (!user) return res.status(401).send("User not found");
 
         const isPasswordMatch = await bcrypt.compare(password, user.password);
@@ -152,7 +153,7 @@ app.post('/tasks', authMiddleware, async (req, res) => {
             detail
         });
         await task.save();
-        console.log("Task created successfully", task);
+        
         res.redirect('/tasks/list');
     } catch (e) {
         res.status(400).send(e);
