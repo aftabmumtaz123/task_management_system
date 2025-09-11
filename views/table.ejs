@@ -44,6 +44,15 @@
                 <% }) %>
             </tbody>
         </table>
+        <div class="flex justify-center mt-6 space-x-2">
+ < <% for(let i = 1; i <= totalPages; i++) { %>
+    <a href="/tasks/list?page=<%= i %>"
+       class="px-3 py-1 rounded 
+            <%= currentPage === i ? ' text-black' : 'bg-gray-200 text-gray-700' %>"> 
+      <%= i %>
+    </a>
+  <% } %> >
+</div>
     </div>
 </body>
 </html>

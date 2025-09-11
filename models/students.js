@@ -42,6 +42,10 @@ const studentSchema = new mongoose.Schema({
         required: true,
         trim: true,
         minlength: 6
+    },
+    isAdmin: {
+        type: Boolean,
+        default: false
     }
 });
 

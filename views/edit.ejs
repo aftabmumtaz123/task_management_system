@@ -21,14 +21,14 @@
             </div>
             <div class="mb-4">
                 <label for="phone" class="block text-left">Details:</label>
-                <input type="text" id="phone" name="phone" value="<%= task.detail %>" class="px-4 py-2 border rounded-lg w-full" required>
+                <input type="text" id="phone" name="detail" value="<%= task.detail %>" class="px-4 py-2 border rounded-lg w-full" required>
             </div>
             <div class="mb-4">
                 <label for="status" class="block text-left">Status:</label>
                 <div class="flex items-center">
                     <input type="radio" id="pending" name="status" value="pending" <% if (task.status === 'pending') { %> checked <% } %> class="mr-2">
                     <label for="pending" class="mr-4">Pending</label>
-                    <input type="radio" id="inProgress" name="status" value="inProgress" <% if (task.status === 'inProgress') { %> checked <% } %> class="mr-2">
+                    <input type="radio" id="inProgress" name="status" value="in progress" <% if (task.status === 'in progress') { %> checked <% } %> class="mr-2">
                     <label for="inProgress" class="mr-4">In Progress</label>
                     <input type="radio" id="completed" name="status" value="completed" <% if (task.status === 'completed') { %> checked <% } %> class="mr-2">
                     <label for="completed">Completed</label>
