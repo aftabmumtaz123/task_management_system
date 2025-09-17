@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 const validator = require("validator");
+const { refresh } = require("../controller/authController");
 
 const studentSchema = new mongoose.Schema({
     name: {
@@ -8,6 +9,7 @@ const studentSchema = new mongoose.Schema({
         trim: true,
         minlength: 3
     },
+    refreshToken: String,
     email: {
         type: String,
         required: true,
@@ -24,7 +26,7 @@ const studentSchema = new mongoose.Schema({
         required: true,
         min: 1000000000 // Ensure phone number is 10 digits
     },
-   
+
     image: {
         type: String, // URL of the image
         required: false
@@ -46,6 +48,9 @@ const studentSchema = new mongoose.Schema({
     isAdmin: {
         type: Boolean,
         default: false
+    },
+    refreshToken: {
+        type: String,
     }
 });
 
